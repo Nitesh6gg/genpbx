@@ -121,8 +121,8 @@ RUN echo '<configuration name="xml_curl.conf" description="cURL XML Gateway">' >
     echo '</configuration>' >> /etc/freeswitch/autoload_configs/xml_curl.conf.xml
 
 # Modify the vars.xml file
-RUN sed -i 's|<X-PRE-PROCESS cmd="stun-set" data="external_rtp_ip=stun:stun.freeswitch.org"/>|<X-PRE-PROCESS cmd="set" data="external_rtp_ip=127.0.0.1"/>|' /etc/freeswitch/vars.xml && \
-    sed -i 's|<X-PRE-PROCESS cmd="stun-set" data="external_sip_ip=stun:stun.freeswitch.org"/>|<X-PRE-PROCESS cmd="set" data="external_sip_ip=127.0.0.1"/>|' /etc/freeswitch/vars.xml
+RUN sed -i 's|<X-PRE-PROCESS cmd="stun-set" data="external_rtp_ip=stun:stun.freeswitch.org"/>|<X-PRE-PROCESS cmd="set" data="external_rtp_ip=31.97.229.1"/>|' /etc/freeswitch/vars.xml && \
+    sed -i 's|<X-PRE-PROCESS cmd="stun-set" data="external_sip_ip=stun:stun.freeswitch.org"/>|<X-PRE-PROCESS cmd="set" data="external_sip_ip=31.97.229.1"/>|' /etc/freeswitch/vars.xml
 
 RUN rm /etc/freeswitch/sip_profiles/internal-ipv6.xml
 RUN rm /etc/freeswitch/sip_profiles/external-ipv6.xml
@@ -161,7 +161,7 @@ VOLUME ["/usr/local/freeswitch/db"]
 
 # Expose the necessary ports
 EXPOSE 5060/tcp 5060/udp 5080/tcp 5080/udp 8021/tcp 7443/tcp
-EXPOSE 16384-16399/udp
+EXPOSE 16384-32768/udp
 
 # Start FreeSWITCH
 CMD ["freeswitch", "-nonat"]

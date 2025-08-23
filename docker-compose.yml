@@ -34,16 +34,15 @@ services:
     image: ghcr.io/custompbx/freeswitch:v0.0.107c
     depends_on:
       custompbx:
-        #condition: service_healthy
         condition: service_started
     restart: always
     ports:
       - 5060:5060/tcp
-      - 5060:5060/udp
+      - 5060:5060/udp  
       - 5080:5080/tcp
       - 7443:7443/tcp
       - 8021:8021/tcp
-      - 16384-16399:16384-16399/udp
+      - 16384-16784:16384-16784/udp  # 400 ports for ~150 calls
     volumes:
       - /var/log/freeswitch/log
       - /usr/local/freeswitch/db
